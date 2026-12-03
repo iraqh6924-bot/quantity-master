@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c32">
+<title>QUANTITY MASTER</title>
+<style>
+:root{--navy:#101c32;--green:#16a878;--white:#fff;--bg:#f2f5f8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Tahoma,sans-serif;color:#182338}
+header{background:var(--navy);color:white;padding:22px 18px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#22c58b}
+.lang{background:#263752;color:white;border:1px solid #52627a;padding:9px 13px;border-radius:9px}
+.hero{margin-top:28px}
+.hero h1{font-size:25px;margin:0 0 9px}
+.hero p{color:#c4cfdd;font-size:13px;line-height:1.8}
+main{max-width:1050px;margin:auto;padding:18px}
+.section-title{font-size:18px;font-weight:bold;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:white;border:1px solid #e4e9ef;border-radius:15px;padding:17px;box-shadow:0 3px 12px #10204009}
+.card h3{margin:0 0 8px;font-size:17px}
+.desc{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:15px}
+label{display:block;font-size:12px;font-weight:bold;margin:11px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #dce3eb;border-radius:9px;font-size:15px;background:#fbfcfe;outline:none;color:#172238}
+input:focus,select:focus{border-color:var(--green)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.calc{width:100%;margin-top:15px;background:var(--green);color:white;border:0;padding:13px;border-radius:9px;font-size:14px;font-weight:bold;cursor:pointer}
+.result{display:none;margin-top:13px;background:#e9f8f2;border:1px solid #bcebd7;padding:13px;border-radius:10px;color:#116b4d;line-height:1.8;font-size:13px;overflow-wrap:anywhere}
+.result strong{font-size:20px;display:block}
+.formula{font-size:11px;color:#60756d;margin-top:6px}
+.note{background:#fff8e8;border:1px solid #f4dfaa;padding:13px;border-radius:10px;font-size:12px;line-height:1.8;margin-top:16px;color:#70551c}
+footer{text-align:center;padding:25px;color:#8290a2;font-size:12px}
+.badge{background:#e5f7ef;color:#12845e;padding:5px 9px;border-radius:20px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">QUANTITY <span>MASTER</span></div>
+  <button class="lang" onclick="toggleLang()">English / عربي</button>
+ </div>
+ <div class="hero">
+  <span class="badge" id="version">الإصدار الأول</span>
+  <h1 id="welcome">الحسابات الهندسية بين يديك</h1>
+  <p id="subtitle">نظام حساب كميات البناء والإنشاءات والمواد الهندسية بدقة ووضوح.</p>
+ </div>
+</header>
+
+<main>
+ <div class="section-title" id="title">الحاسبات الهندسية</div>
+ <div class="grid">
+
+  <section class="card">
+   <h3 id="btitle">🧱 حاسبة البلوك والطابوق</h3>
+   <div class="desc" id="bdesc">حساب عدد القطع حسب أبعادها ومساحة الجدار والمونة والفتحات والهدر.</div>
+   <label id="kindlabel">نوع المادة</label>
+   <select id="kind"><option value="بلوك">بلوك</option><option value="طابوق">طابوق</option></select>
+   <div class="fields">
+    <div><label id="bl">طول القطعة (سم)</label><input id="blen" type="number" value="40" min="0.01"></div>
+    <div><label id="bh">ارتفاع القطعة (سم)</label><input id="bhei" type="number" value="20" min="0.01"></div>
+    <div><label id="bm">سمك المونة (سم)</label><input id="bmor" type="number" value="1" min="0"></div>
+    <div><label id="ba">مساحة الجدار (م²)</label><input id="barea" type="number" value="20" min="0"></div>
+    <div><label id="bo">مساحة الفتحات (م²)</label><input id="bopen" type="number" value="0" min="0"></div>
+    <div><label id="bw">الهدر (%)</label><input id="bwaste" type="number" value="5" min="0"></div>
+   </div>
+   <button class="calc" onclick="blocks()" id="bbtn">احسب عدد القطع</button>
+   <div class="result" id="br"></div>
+  </section>
+
+  <section class="card">
+   <h3 id="ctitle">🏗️ حاسبة الخرسانة</h3>
+   <div class="desc" id="cdesc">حساب حجم الخرسانة للأعمدة والقواعد والجسور والسقوف والعناصر المستطيلة.</div>
+   <div class="fields">
+    <div><label id="cl">الطول (م)</label><input id="clen" type="number" value="5" min="0"></div>
+    <div><label id="cw">العرض (م)</label><input id="cwid" type="number" value="3" min="0"></div>
+    <div><label id="ch">الارتفاع / السمك (م)</label><input id="chei" type="number" value="0.2" min="0"></div>
+    <div><label id="cn">عدد العناصر</label><input id="cnum" type="number" value="1" min="1"></div>
+   </div>
+   <button class="calc" onclick="concrete()" id="cbtn">احسب حجم الخرسانة</button>
+   <div class="result" id="cr"></div>
+  </section>
+
+  <section class="card">
+   <h3 id="etitle">⛏️ حاسبة الحفر والردم</h3>
+   <div class="desc" id="edesc">حساب حجم الحفر للأعمال الترابية المنتظمة.</div>
+   <div class="fields">
+    <div><label id="el">الطول (م)</label><input id="elen" type="number" value="10" min="0"></div>
+    <div><label id="ew">العرض (م)</label><input id="ewid" type="number" value="5" min="0"></div>
+    <div><label id="ed">العمق (م)</label><input id="edep" type="number" value="1.5" min="0"></div>
+    <div><label id="en">عدد الحفريات</label><input id="enum" type="number" value="1" min="1"></div>
+   </div>
+   <button class="calc" onclick="excavation()" id="ebtn">احسب حجم الحفر</button>
+   <div class="result" id="er"></div>
+  </section>
+
+  <section class="card">
+   <h3 id="ftitle">🎨 حاسبة التشطيبات</h3>
+   <div class="desc" id="fdesc">حساب المساحات للِّياسة والصبغ والبلاط مع الهدر.</div>
+   <label id="ftype">نوع العمل</label>
+   <select id="finish">
+    <option value="اللياسة">اللياسة</option>
+    <option value="الصبغ">الصبغ</option>
+    <option value="البلاط">البلاط</option>
+   </select>
+   <div class="fields">
+    <div><label id="fl">الطول (م)</label><input id="flen" type="number" value="5" min="0"></div>
+    <div><label id="fh">الارتفاع / العرض (م)</label><input id="fhei" type="number" value="3" min="0"></div>
+    <div><label id="fo">الفتحات (م²)</label><input id="fopen" type="number" value="0" min="0"></div>
+    <div><label id="fw">الهدر (%)</label><input id="fwaste" type="number" value="5" min="0"></div>
+   </div>
+   <button class="calc" onclick="finishCalc()" id="fbtn">احسب المساحة</button>
+   <div class="result" id="fr"></div>
+  </section>
+
+  <section class="card">
+   <h3 id="stitle">🔩 حاسبة وزن حديد التسليح</h3>
+   <div class="desc" id="sdesc">حساب الوزن النظري للقضبان حسب القطر والطول والعدد.</div>
+   <div class="fields">
+    <div><label id="sd">قطر الحديد (ملم)</label><input id="sdiam" type="number" value="12" min="0.1"></div>
+    <div><label id="sl">طول السيخ (م)</label><input id="slen" type="number" value="12" min="0.1"></div>
+    <div><label id="sn">عدد الأسياخ</label><input id="snum" type="number" value="10" min="1"></div>
+    <div><label id="sw">الهدر (%)</label><input id="swaste" type="number" value="5" min="0"></div>
+   </div>
+   <button class="calc" onclick="steel()" id="sbtn">احسب وزن الحديد</button>
+   <div class="result" id="sr"></div>
+  </section>
+
+ </div>
+ <div class="note" id="notice">
+  تنبيه هندسي: النتائج تقديرية وفق المدخلات والمعادلات الظاهرة. يجب مراجعة المخططات والمواصفات والكود المعتمد قبل اعتماد الكميات للتنفيذ. لا تشمل هذه النسخة جميع تفاصيل التراكب والثنيات والخصومات والخلطات.
+ </div>
+</main>
+<footer>QUANTITY MASTER © 2026 — Civil Engineering Quantity System</footer>
+
+<script>
+let lang="ar";
+function val(id){return Number(document.getElementById(id).value)}
+function valid(ids){
+ for(const id of ids){
+  const x=document.getElementById(id);
+  if(x.value.trim()===""||!Number.isFinite(Number(x.value))||Number(x.value)<0){
+   x.focus();alert(lang==="ar"?"يرجى إدخال قيم صحيحة":"Please enter valid values");return false;
+  }
+ }
+ return true;
+}
+function show(id,html){
+ const r=document.getElementById(id);r.innerHTML=html;r.style.display="block";
+}
+function blocks(){
+ const ids=["blen","bhei","bmor","barea","bopen","bwaste"];
+ if(!valid(ids))return;
+ const L=val("blen"),H=val("bhei"),M=val("bmor");
+ const area=val("barea")-val("bopen"),w=val("bwaste");
+ if(L<=0||H<=0||area<=0){alert("تأكد من أبعاد القطعة ومساحة الجدار والفتحات");return}
+ const face=((L+M)/100)*((H+M)/100);
+ const base=area/face;
+ const total=Math.ceil(base*(1+w/100));
+ show("br",`<strong>${total.toLocaleString()} ${lang==="ar"?"قطعة":"units"}</strong>
+ ${lang==="ar"?"العدد قبل الهدر":"Quantity before waste"}: ${base.toFixed(2)}<br>
+ ${lang==="ar"?"مساحة الوجه مع المونة":"Face area with mortar"}: ${face.toFixed(4)} m²
+ <div class="formula">${lang==="ar"?"القانون: مساحة الجدار الصافية ÷ مساحة وجه القطعة مع فاصل المونة، ثم إضافة الهدر.":"Net wall area ÷ unit face area including mortar joint, then waste."}</div>`);
+}
+function concrete(){
+ const ids=["clen","cwid","chei","cnum"];if(!valid(ids))return;
+ const v=val("clen")*val("cwid")*val("chei")*val("cnum");
+ if(v<=0){alert("أدخل أبعاداً أكبر من صفر");return}
+ show("cr",`<strong>${v.toFixed(3)} m³</strong>${lang==="ar"?"حجم الخرسانة":"Concrete volume"}<div class="formula">L × W × H × N</div>`);
+}
+function excavation(){
+ const ids=["elen","ewid","edep","enum"];if(!valid(ids))return;
+ const v=val("elen")*val("ewid")*val("edep")*val("enum");
+ if(v<=0){alert("أدخل أبعاداً أكبر من صفر");return}
+ show("er",`<strong>${v.toFixed(3)} m³</strong>${lang==="ar"?"حجم الحفر النظري":"Theoretical excavation volume"}<div class="formula">Length × Width × Depth × Number</div>`);
+}
+function finishCalc(){
+ const ids=["flen","fhei","fopen","fwaste"];if(!valid(ids))return;
+ const a=val("flen")*val("fhei")-val("fopen");
+ if(a<=0){alert("مساحة الفتحات أكبر من المساحة الكلية");return}
+ const total=a*(1+val("fwaste")/100);
+ show("fr",`<strong>${total.toFixed(2)} m²</strong>${lang==="ar"?"المساحة بعد إضافة الهدر":"Area including waste"}<div class="formula">${lang==="ar"?"المساحة الصافية = الطول × الارتفاع − الفتحات":"Net area = Length × Height − openings"}</div>`);
+}
+function steel(){
+ const ids=["sdiam","slen","snum","swaste"];if(!valid(ids))return;
+ const d=val("sdiam"),l=val("slen),n=val("snum");
+ if(d<=0||l<=0||n<=0){alert("أدخل قيماً أكبر من صفر");return}
+ const unit=d*d/162;
+ const kg=unit*l*n*(1+val("swaste")/100);
+ show("sr",`<strong>${kg.toFixed(2)} kg</strong>${lang==="ar"?"الوزن النظري مع الهدر":"Estimated weight including waste"}<div class="formula">Weight per metre = d² ÷ 162 = ${unit.toFixed(3)} kg/m</div>`);
+}
+function toggleLang(){
+ lang=lang==="ar"?"en":"ar";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ const ar=lang==="ar";
+ const t={
+ version:["الإصدار الأول","VERSION 1"],
+ welcome:["الحسابات الهندسية بين يديك","Engineering quantities at your fingertips"],
+ subtitle:["نظام حساب كميات البناء والإنشاءات والمواد الهندسية بدقة ووضوح.","A practical construction and civil engineering quantity calculator."],
+ title:["الحاسبات الهندسية","Engineering Calculators"],
+ btitle:["🧱 حاسبة البلوك والطابوق","🧱 Block & Brick Calculator"],
+ bdesc:["حساب عدد القطع حسب أبعادها ومساحة الجدار والمونة والفتحات والهدر.","Calculate units from dimensions, wall area, mortar joints, openings and waste."],
+ kindlabel:["نوع المادة","Material type"],bl:["طول القطعة (سم)","Unit length (cm)"],bh:["ارتفاع القطعة (سم)","Unit height (cm)"],bm:["سمك المونة (سم)","Mortar joint (cm)"],ba:["مساحة الجدار (م²)","Wall area (m²)"],bo:["مساحة الفتحات (م²)","Opening area (m²)"],bw:["الهدر (%)","Waste (%)"],bbtn:["احسب عدد القطع","Calculate units"],
+ ctitle:["🏗️ حاسبة الخرسانة","🏗️ Concrete Calculator"],cdesc:["حساب حجم الخرسانة للأعمدة والقواعد والجسور والسقوف والعناصر المستطيلة.","Concrete volume for columns, footings, beams, slabs and rectangular elements."],
+ cl:["الطول (م)","Length (m)"],cw:["العرض (م)","Width (m)"],ch:["الارتفاع / السمك (م)","Height / thickness (m)"],cn:["عدد العناصر","Number of elements"],cbtn:["احسب حجم الخرسانة","Calculate concrete volume"],
+ etitle:["⛏️ حاسبة الحفر والردم","⛏️ Excavation Calculator"],edesc:["حساب حجم الحفر للأعمال الترابية المنتظمة.","Calculate regular excavation volume."],el:["الطول (م)","Length (m)"],ew:["العرض (م)","Width (m)"],ed:["العمق (م)","Depth (m)"],en:["عدد الحفريات","Number of excavations"],ebtn:["احسب حجم الحفر","Calculate excavation"],
+ ftitle:["🎨 حاسبة التشطيبات","🎨 Finishing Calculator"],fdesc:["حساب المساحات للياسة والصبغ والبلاط مع الهدر.","Area calculation for plaster, paint and tiles with waste."],ftype:["نوع العمل","Work type"],fl:["الطول (م)","Length (m)"],fh:["الارتفاع / العرض (م)","Height / width (m)"],fo:["الفتحات (م²)","Openings (m²)"],fw:["الهدر (%)","Waste (%)"],fbtn:["احسب المساحة","Calculate area"],
+ stitle:["🔩 حاسبة وزن حديد التسليح","🔩 Rebar Weight Calculator"],sdesc:["حساب الوزن النظري للقضبان حسب القطر والطول والعدد.","Calculate theoretical bar weight by diameter, length and quantity."],sd:["قطر الحديد (ملم)","Bar diameter (mm)"],sl:["طول السيخ (م)","Bar length (m)"],sn:["عدد الأسياخ","Number of bars"],sw:["الهدر (%)","Waste (%)"],sbtn:["احسب وزن الحديد","Calculate rebar weight"],
+ notice:["تنبيه هندسي: النتائج تقديرية وفق المدخلات والمعادلات الظاهرة. يجب مراجعة المخططات والمواصفات والكود المعتمد قبل اعتماد الكميات للتنفيذ. لا تشمل هذه النسخة جميع تفاصيل التراكب والثنيات والخصومات والخلطات.","Engineering note: Results are estimates based on entered data and displayed formulas. Verify drawings, specifications and applicable codes before construction use. This version does not yet include all lap, bend, deduction or mix-design details."]
+ };
+ for(const id in t)document.getElementById(id).textContent=t[id][ar?0:1];
+ document.getElementById("kind").options[0].text=ar?"بلوك":"Concrete block";
+ document.getElementById("kind").options[1].text=ar?"طابوق":"Brick";
+ document.getElementById("finish").options[0].text=ar?"اللياسة":"Plaster";
+ document.getElementById("finish").options[1].text=ar?"الصبغ":"Paint";
+ document.getElementById("finish").options[2].text=ar?"البلاط":"Tiles";
+}
+</script>
+</body>
+</html>

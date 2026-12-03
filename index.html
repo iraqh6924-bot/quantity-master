@@ -186,7 +186,7 @@ function finishCalc(){
 }
 function steel(){
  const ids=["sdiam","slen","snum","swaste"];if(!valid(ids))return;
- const d=val("sdiam"),l=val("slen),n=val("snum");
+ const d=val("sdiam"),l=val("slen"),n=val("snum");
  if(d<=0||l<=0||n<=0){alert("أدخل قيماً أكبر من صفر");return}
  const unit=d*d/162;
  const kg=unit*l*n*(1+val("swaste")/100);

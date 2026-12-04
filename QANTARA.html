@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>QUANTITY MASTER | Engineering System</title>
+
+<style>
+:root{
+ --bg:#101010;
+ --panel:#1b1b1b;
+ --panel2:#242424;
+ --gold:#d6ad54;
+ --gold2:#f0d58d;
+ --text:#f5f5f5;
+ --muted:#aaa;
+ --border:#383838;
+ --danger:#e45b5b;
+ --green:#48bd83;
+}
+body.light{
+ --bg:#f3f2ee;
+ --panel:#ffffff;
+ --panel2:#f2eee4;
+ --text:#222;
+ --muted:#777;
+ --border:#ddd4c0;
+ --gold:#a77a20;
+ --gold2:#d4a842;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;
+ transition:.25s;
+}
+button,input,select{
+ font-family:inherit;
+}
+header{
+ background:linear-gradient(120deg,#090909,#292319);
+ border-bottom:2px solid var(--gold);
+ padding:17px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:var(--gold2);
+ letter-spacing:1px;
+}
+.logo small{
+ display:block;
+ color:#aaa;
+ font-size:10px;
+ margin-top:5px;
+ letter-spacing:2px;
+}
+.header-actions{display:flex;gap:8px}
+button{
+ border:0;
+ cursor:pointer;
+ border-radius:8px;
+ padding:11px 14px;
+ font-weight:bold;
+}
+.gold{
+ background:linear-gradient(135deg,var(--gold),var(--gold2));
+ color:#17130b;
+}
+.secondary{
+ background:var(--panel2);
+ color:var(--text);
+ border:1px solid var(--border);
+}
+.danger{
+ background:#6b2929;
+ color:white;
+}
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:18px;
+}
+.hero{
+ background:linear-gradient(120deg,#242019,#111);
+ border:1px solid #5c4823;
+ border-radius:15px;
+ padding:23px;
+ margin-bottom:18px;
+}
+.hero h1{
+ color:#e9c779;
+ margin:0 0 10px;
+ font-size:25px;
+}
+.hero p{color:#bbb;line-height:1.8;margin:0}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-bottom:20px;
+}
+.stat{
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:17px;
+ border-radius:12px;
+}
+.stat strong{
+ display:block;
+ font-size:24px;
+ color:var(--gold);
+ margin-top:9px;
+}
+.section-title{
+ color:var(--gold);
+ font-size:19px;
+ margin:24px 0 14px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+}
+.module{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:18px;
+ cursor:pointer;
+ transition:.2s;
+ min-height:135px;
+}
+.module:hover{
+ border-color:var(--gold);
+ transform:translateY(-3px);
+}
+.module .symbol{
+ font-size:27px;
+ margin-bottom:10px;
+}
+.module h3{margin:0 0 8px;color:var(--gold)}
+.module p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.page{display:none}
+.page.active{display:block}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:19px;
+ border-radius:13px;
+ margin-bottom:15px;
+}
+.panel h3{color:var(--gold);margin-top:0}
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.field label{
+ display:block;
+ font-size:13px;
+ color:var(--muted);
+ margin-bottom:7px;
+}
+.field input,.field select{
+ width:100%;
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:12px;
+ outline:none;
+}
+.field input:focus,.field select:focus{
+ border-color:var(--gold);
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:16px;
+}
+.result{
+ background:var(--panel2);
+ border:1px solid var(--gold);
+ padding:17px;
+ border-radius:10px;
+ margin-top:16px;
+ line-height:2;
+ overflow-wrap:anywhere;
+}
+.result strong{color:var(--gold)}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:13px;
+ font-size:13px;
+}
+th,td{
+ padding:11px;
+ border:1px solid var(--border);
+ text-align:center;
+}
+th{color:var(--gold);background:var(--panel2)}
+.back{margin-bottom:15px}
+.note{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin-top:10px;
+}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:12px;
+}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat{padding:10px;font-size:11px}
+ .stat strong{font-size:17px}
+ .form-grid{grid-template-columns:1fr}
+ .logo{font-size:19px}
+}
+@media(max-width:390px){
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+}
+@media print{
+ header,.back,.actions,.header-actions,footer{display:none!important}
+ body{background:white;color:black}
+ .panel,.result{background:white;color:black;border:1px solid #999}
+ .page{display:none!important}
+ .page.active{display:block!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  QUANTITY MASTER
+  <small>PROFESSIONAL CIVIL ENGINEERING SYSTEM</small>
+ </div>
+ <div class="header-actions">
+  <button class="secondary" onclick="toggleLanguage()">عربي / EN</button>
+  <button class="secondary" onclick="toggleTheme()">◐</button>
+ </div>
+</header>
+
+<div class="container">
+
+<section id="home" class="page active">
+
+ <div class="hero">
+  <h1 id="welcome">مرحباً بك في QUANTITY MASTER</h1>
+  <p id="description">
+   نظام هندسي لحساب الكميات الإنشائية والمعمارية،
+   وإدارة المشاريع والغرف وإعداد التقارير.
+  </p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">عدد العمليات<strong id="operations">0</strong></div>
+  <div class="stat">عدد المشاريع<strong id="projectsCount">0</strong></div>
+  <div class="stat">النظام<strong>ACTIVE</strong></div>
+ </div>
+
+ <h2 class="section-title" id="modulesTitle">الأقسام الهندسية</h2>
+
+ <div class="grid">
+  <div class="module" onclick="openPage('blocks')">
+   <div class="symbol">🧱</div>
+   <h3 data-ar="حساب البلوك والطابوق" data-en="Blocks & Bricks">حساب البلوك والطابوق</h3>
+   <p data-ar="حساب الجدران والفتحات والأعداد حسب القياسات." data-en="Wall areas, openings and block quantities.">حساب الجدران والفتحات والأعداد حسب القياسات.</p>
+  </div>
+
+  <div class="module" onclick="openPage('concrete')">
+   <div class="symbol">🏗️</div>
+   <h3 data-ar="حساب الخرسانة" data-en="Concrete Calculator">حساب الخرسانة</h3>
+   <p data-ar="حساب الخرسانة للأعمدة والقواعد والسقوف والجسور." data-en="Concrete for columns, footings, slabs and beams.">حساب الخرسانة للأعمدة والقواعد والسقوف والجسور.</p>
+  </div>
+
+  <div class="module" onclick="openPage('steel')">
+   <div class="symbol">🔩</div>
+   <h3 data-ar="حديد التسليح" data-en="Reinforcement Steel">حديد التسليح</h3>
+   <p data-ar="حساب أوزان القضبان والأعداد والأطوال." data-en="Rebar weight, lengths and quantities.">حساب أوزان القضبان والأعداد والأطوال.</p>
+  </div>
+
+  <div class="module" onclick="openPage('excavation')">
+   <div class="symbol">🚜</div>
+   <h3 data-ar="الحفريات والتربة" data-en="Earthworks">الحفريات والتربة</h3>
+   <p data-ar="حساب الحفر والردم وأحجام التربة." data-en="Excavation and backfilling volumes.">حساب الحفر والردم وأحجام التربة.</p>
+  </div>
+
+  <div class="module" onclick="openPage('finishing')">
+   <div class="symbol">🏠</div>
+   <h3 data-ar="التشطيبات" data-en="Finishing">التشطيبات</h3>
+   <p data-ar="حساب المساحات والسيراميك والصبغ واللياسة." data-en="Tiles, painting and plaster quantities.">حساب المساحات والسيراميك والصبغ واللياسة.</p>
+  </div>
+
+  <div class="module" onclick="openPage('projects')">
+   <div class="symbol">📁</div>
+   <h3 data-ar="إدارة المشاريع" data-en="Projects Management">إدارة المشاريع</h3>
+   <p data-ar="إنشاء مشاريع وحفظ الحسابات والتقارير." data-en="Manage projects and save calculations.">إنشاء مشاريع وحفظ الحسابات والتقارير.</p>
+  </div>
+ </div>
+
+ <h2 class="section-title" id="reportTitle">التقارير</h2>
+ <div class="panel">
+  <p id="reportDescription">إعداد تقرير بجميع العمليات الحسابية المحفوظة.</p>
+  <div class="actions">
+   <button class="gold" onclick="showReport()">عرض التقرير</button>
+   <button class="secondary" onclick="window.print()">طباعة / PDF</button>
+  </div>
+  <div id="allReport"></div>
+ </div>
+
+</section>
+
+<!-- BLOCKS -->
+
+<section id="blocks" class="page">
+ <button class="secondary back" onclick="goHome()">← الرئيسية</button>
+ <h2 class="section-title">🧱 حساب البلوك والطابوق</h2>
+
+ <div class="panel">
+  <h3>بيانات الغرفة / الجدار</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>اسم الغرفة أو الجدار</label>
+    <input id="bname" placeholder="مثلاً: غرفة النوم">
+   </div>
+   <div class="field">
+    <label>نوع البلوك</label>
+    <select id="btype">
+     <option value="0.4">40 × 20 سم</option>
+     <option value="0.3">30 × 20 سم</option>
+     <option value="0.2">20 × 20 سم</option>
+     <option value="0.3">طابوق 30 × 20 سم</option>
+     <option value="custom">قياس مخصص</option>
+    </select>
+   </div>
+   <div class="field hidden" id="customBlock">
+    <label>طول وجه البلوك بالمتر</label>
+    <input id="bface" type="number" step="0.01" value="0.4">
+   </div>
+   <div class="field">
+    <label>ارتفاع الجدار (متر)</label>
+    <input id="bh" type="number" step="0.01" placeholder="3">
+   </div>
+   <div class="field">
+    <label>عدد الجدران</label>
+    <input id="bcount" type="number" min="1" value="4">
+   </div>
+   <div class="field">
+    <label>طول الجدار الواحد (متر)</label>
+    <input id="blength" type="number" step="0.01" placeholder="4">
+   </div>
+   <div class="field">
+    <label>نسبة الهدر %</label>
+    <input id="bwaste" type="number" value="5" min="0">
+   </div>
+  </div>
+  <hr>
+  <h3>الفتحات (أبواب ونوافذ)</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>عدد الأبواب</label>
+    <input id="bdoors" type="number" value="1" min="0">
+   </div>
+   <div class="field">
+    <label>عرض الباب (متر)</label>
+    <input id="bdw" type="number" value="0.9" step="0.01">
+   </div>
+   <div class="field">
+    <label>ارتفاع الباب (متر)</label>
+    <input id="bdh" type="number" value="2.1" step="0.01">
+   </div>
+   <div class="field">
+    <label>عدد النوافذ</label>
+    <input id="bwindows" type="number" value="1" min="0">
+   </div>
+   <div class="field">
+    <label>عرض النافذة (متر)</label>
+    <input id="bnw" type="number" value="1.2" step="0.01">
+   </div>
+   <div class="field">
+    <label>ارتفاع النافذة (متر)</label>
+    <input id="bnh" type="number" value="1.2" step="0.01">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="calculateBlocks()">احسب البلوك</button>
+   <button class="secondary" onclick="addWall()">إضافة جدار / غرفة</button>
+  </div>
+  <div id="blockResult" class="result hidden"></div>
+  <div id="wallList"></div>
+ </div>
+</section>
+
+<!-- CONCRETE -->
+
+<section id="concrete" class="page">
+ <button class="secondary back" onclick="goHome()">← الرئيسية</button>
+ <h2 class="section-title">🏗️ حساب الخرسانة</h2>
+
+ <div class="panel">
+  <h3>نوع العنصر الإنشائي</h3>
+  <div class="field">
+   <label>العنصر</label>
+   <select id="ctype">
+    <option value="slab">سقف / بلاطة</option>
+    <option value="column">عمود</option>
+    <option value="footing">قاعدة منفردة</option>
+    <option value="beam">جسر / كمرة</option>
+    <option value="custom">عنصر مستطيل عام</option>
+   </select>
+  </div>
+  <div class="form-grid" style="margin-top:15px">
+   <div class="field">
+    <label>الطول (متر)</label>
+    <input id="cl" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>العرض (متر)</label>
+    <input id="cw" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>الارتفاع / السمك (متر)</label>
+    <input id="ch" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>عدد العناصر</label>
+    <input id="cn" type="number" value="1" min="1">
+   </div>
+   <div class="field">
+    <label>نسبة الهدر %</label>
+    <input id="cwaste" type="number" value="5">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="calculateConcrete()">احسب الخرسانة</button>
+  </div>
+  <div id="concreteResult" class="result hidden"></div>
+ </div>
+</section>
+
+<!-- STEEL -->
+
+<section id="steel" class="page">
+ <button class="secondary back" onclick="goHome()">← الرئيسية</button>
+ <h2 class="section-title">🔩 حساب حديد التسليح</h2>
+
+ <div class="panel">
+  <h3>حساب وزن حديد التسليح</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>قطر السيخ (ملم)</label>
+    <select id="sdiam">
+     <option value="6">6 ملم</option>
+     <option value="8">8 ملم</option>
+     <option value="10" selected>10 ملم</option>
+     <option value="12">12 ملم</option>
+     <option value="14">14 ملم</option>
+     <option value="16">16 ملم</option>
+     <option value="18">18 ملم</option>
+     <option value="20">20 ملم</option>
+     <option value="22">22 ملم</option>
+     <option value="25">25 ملم</option>
+     <option value="28">28 ملم</option>
+     <option value="32">32 ملم</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>طول السيخ الواحد (متر)</label>
+    <input id="slen" type="number" step="0.01" value="12">
+   </div>
+   <div class="field">
+    <label>عدد الأسياخ</label>
+    <input id="snum" type="number" min="1" value="10">
+   </div>
+   <div class="field">
+    <label>نسبة الهدر %</label>
+    <input id="swaste" type="number" value="5">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="calculateSteel()">احسب وزن الحديد</button>
+  </div>
+  <div id="steelResult" class="result hidden"></div>
+  <p class="note">المعادلة التقريبية: وزن المتر الطولي = قطر السيخ² ÷ 162. لا يشمل هذا الحساب تفاصيل التثبيت أو التراكب أو خطافات التسليح.</p>
+ </div>
+
+ <div class="panel">
+  <h3>حساب عدد الأسياخ حسب المسافة</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>طول العنصر (متر)</label>
+    <input id="spacingLength" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>المسافة بين الأسياخ (سم)</label>
+    <input id="spacingValue" type="number" value="15">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="calculateSpacing()">احسب العدد</button>
+  </div>
+  <div id="spacingResult" class="result hidden"></div>
+ </div>
+</section>
+
+<!-- EXCAVATION -->
+
+<section id="excavation" class="page">
+ <button class="secondary back" onclick="goHome()">← الرئيسية</button>
+ <h2 class="section-title">🚜 الحفريات والتربة</h2>
+ <div class="panel">
+  <h3>حساب حجم الحفر والردم</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>الطول (متر)</label>
+    <input id="el" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>العرض (متر)</label>
+    <input id="ew" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>العمق (متر)</label>
+    <input id="eh" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>عدد الحفريات</label>
+    <input id="en" type="number" value="1">
+   </div>
+   <div class="field">
+    <label>نسبة الانتفاش %</label>
+    <input id="eswell" type="number" value="20">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="calculateExcavation()">احسب الحفر</button>
+  </div>
+  <div id="excavationResult" class="result hidden"></div>
+ </div>
+</section>
+
+<!-- FINISHING -->
+
+<section id="finishing" class="page">
+ <button class="secondary back" onclick="goHome()">← الرئيسية</button>
+ <h2 class="section-title">🏠 حساب التشطيبات</h2>
+
+ <div class="panel">
+  <h3>حساب المساحات</h3>
+  <div class="field">
+   <label>نوع العمل</label>
+   <select id="ftype">
+    <option value="tile">سيراميك / أرضيات</option>
+    <option value="paint">صبغ الجدران</option>
+    <option value="plaster">لياسة الجدران</option>
+    <option value="ceiling">صبغ السقف</option>
+   </select>
+  </div>
+  <div class="form-grid" style="margin-top:15px">
+   <div class="field">
+    <label>الطول (متر)</label>
+    <input id="fl" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>العرض (متر)</label>
+    <input id="fw" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>الارتفاع (متر) - للجدران</label>
+    <input id="fh" type="number" step="0.01">
+   </div>
+   <div class="field">
+    <label>عدد الجدران</label>
+    <input id="fn" type="number" value="1">
+   </div>
+   <div class="field">
+    <label>مساحة الفتحات المراد خصمها (م²)</label>
+    <input id="fopen" type="number" value="0">
+   </div>
+   <div class="field">
+    <label>نسبة الهدر %</label>
+    <input id="fwaste" type="number" value="5">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="calculateFinishing()">احسب المساحة</button>
+  </div>
+  <div id="finishingResult" class="result hidden"></div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="page">
+ <button class="secondary back" onclick="goHome()">← الرئيسية</button>
+ <h2 class="section-title">📁 إدارة المشاريع</h2>
+
+ <div class="panel">
+  <h3>إنشاء مشروع جديد</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>اسم المشروع</label>
+    <input id="projectName" placeholder="اسم المشروع">
+   </div>
+   <div class="field">
+    <label>الموقع</label>
+    <input id="projectLocation" placeholder="المحافظة / المنطقة">
+   </div>
+   <div class="field">
+    <label>اسم المهندس</label>
+    <input id="engineerName" placeholder="اسم المهندس">
+   </div>
+   <div class="field">
+    <label>ملاحظات</label>
+    <input id="projectNotes" placeholder="ملاحظات المشروع">
+   </div>
+  </div>
+  <div class="actions">
+   <button class="gold" onclick="createProject()">حفظ المشروع</button>
+  </div>
+  <div id="projectMessage"></div>
+ </div>
+
+ <div class="panel">
+  <h3>المشاريع المحفوظة</h3>
+  <div id="projectList"></div>
+ </div>
+
+ <div class="panel">
+  <h3>سجل الحسابات</h3>
+  <div id="historyList"></div>
+  <button class="danger" onclick="clearHistory()">مسح سجل الحسابات</button>
+ </div>
+</section>
+
+</div>
+
+<footer>
+ QUANTITY MASTER © 2026
+ <br>Professional Engineering Quantity System
+</footer>
+
+<script>
+"use strict";
+
+let currentLanguage="ar";
+let currentProject=null;
+let calculations=JSON.parse(localStorage.getItem("qm_calculations")||"[]");
+let projects=JSON.parse(localStorage.getItem("qm_projects")||"[]");
+let walls=[];
+
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value)||0;
+const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:3});
+
+function saveData(){
+ localStorage.setItem("qm_calculations",JSON.stringify(calculations));
+ localStorage.setItem("qm_projects",JSON.stringify(projects));
+ updateStats();
+}
+
+function updateStats(){
+ $("operations").textContent=calculations.length;
+ $("projectsCount").textContent=projects.length;
+}
+
+function openPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ if(id==="projects")renderProjects();
+ window.scrollTo(0,0);
+}
+
+function goHome(){openPage("home")}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("qm_theme",document.body.classList.contains("light")?"light":"dark");
+}
+
+if(localStorage.getItem("qm_theme")==="light"){
+ document.body.classList.add("light");
+}
+
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="ar"?"en":"ar";
+ document.documentElement.lang=currentLanguage;
+ document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{
+  el.textContent=el.dataset[currentLanguage];
+ });
+ $("welcome").textContent=currentLanguage==="ar"?"مرحباً بك في QUANTITY MASTER":"Welcome to QUANTITY MASTER";
+ $("description").textContent=currentLanguage==="ar"?
+ "نظام هندسي لحساب الكميات الإنشائية والمعمارية وإدارة المشاريع.":
+ "Professional construction quantity calculation and project management system.";
+ $("modulesTitle").textContent=currentLanguage==="ar"?"الأقسام الهندسية":"Engineering Modules";
+ $("reportTitle").textContent=currentLanguage==="ar"?"التقارير":"Reports";
+ $("reportDescription").textContent=currentLanguage==="ar"?"إعداد تقرير بجميع العمليات الحسابية المحفوظة.":"Generate a report of saved calculations.";
+}
+
+function valid(values){
+ return values.every(v=>Number.isFinite(v)&&v>=0);
+}
+
+function saveCalculation(type,name,result,unit){
+ const record={
+  id:Date.now()+Math.random(),
+  type,
+  name,
+  result,
+  unit,
+  project:currentProject,
+  date:new Date().toLocaleString("ar-IQ")
+ };
+ calculations.unshift(record);
+ saveData();
+}
+
+function showResult(id,html){
+ $(id).innerHTML=html;
+ $(id).classList.remove("hidden");
+}
+
+function calculateBlocks(){
+ const name=$("bname").value.trim()||"جدار بدون اسم";
+ const height=num("bh");
+ const count=num("bcount");
+ const length=num("blength");
+ const waste=num("bwaste");
+
+ let face=$("btype").value==="custom"?num("bface"):Number($("btype").value);
+
+ if(!valid([height,count,length,waste,face])||height===0||length===0||count===0||face===0||waste>100){
+  alert("يرجى إدخال قياسات صحيحة.");
+  return;
+ }
+
+ const gross=height*length*count;
+ const doors=num("bdoors")*num("bdw")*num("bdh");
+ const windows=num("bwindows")*num("bnw")*num("bnh");
+
+ if(!valid([doors,windows])||doors+windows>gross){
+  alert("مساحة الفتحات أكبر من مساحة الجدران أو القياسات غير صحيحة.");
+  return;
+ }
+
+ const net=gross-doors-windows;
+ const blocksPerM2=1/face/0.2;
+ const base=net*blocksPerM2;
+ const total=Math.ceil(base*(1+waste/100));
+
+ const data={
+  name,gross,doors,windows,net,blocksPerM2,base,total,waste
+ };
+
+ showResult("blockResult",`
+ <strong>نتيجة حساب البلوك</strong><hr>
+ اسم الجدار: ${name}<br>
+ المساحة الإجمالية: ${fmt(gross)} م²<br>
+ مساحة الأبواب: ${fmt(doors)} م²<br>
+ مساحة النوافذ: ${fmt(windows)} م²<br>
+ المساحة الصافية: ${fmt(net)} م²<br>
+ عدد البلوك قبل الهدر: ${fmt(base)}<br>
+ نسبة الهدر: ${waste}%<br>
+ <strong>الكمية المطلوبة: ${total} بلوكة</strong>
+ `);
+
+ saveCalculation("بلوك",name,total,"بلوكة");
+ return data;
+}
+
+function addWall(){
+ const data=calculateBlocks();
+ if(!data)return;
+ walls.push(data);
+ renderWalls();
+}
+
+function renderWalls(){
+ $("wallList").innerHTML=`
+ <h3>الغرف والجدران المضافة</h3>
+ <table>
+ <tr><th>الاسم</th><th>المساحة الصافية</th><th>عدد البلوك</th></tr>
+ ${walls.map(w=>`<tr><td>${escapeHTML(w.name)}</td><td>${fmt(w.net)} م²</td><td>${w.total}</td></tr>`).join("")}
+ <tr><th>المجموع</th><th>${fmt(walls.reduce((s,w)=>s+w.net,0))} م²</th><th>${walls.reduce((s,w)=>s+w.total,0)}</th></tr>
+ </table>
+ <button class="secondary" onclick="walls=[];$('wallList').innerHTML=''">مسح القائمة</button>
+ `;
+}
+
+$("btype").addEventListener("change",()=>{
+ $("customBlock").classList.toggle("hidden",$("btype").value!=="custom");
+});
+
+function calculateConcrete(){
+ const type=$("ctype").value;
+ const l=num("cl"),w=num("cw"),h=num("ch");
+ const n=num("cn"),waste=num("cwaste");
+
+ if(!valid([l,w,h,n,waste])||!l||!w||!h||!n||waste>100){
+  alert("أدخل القياسات الصحيحة.");
+  return;
+ }
+
+ const unit=l*w*h;
+ const total=unit*n;
+ const final=total*(1+waste/100);
+
+ showResult("concreteResult",`
+ <strong>نتيجة حساب الخرسانة</strong><hr>
+ حجم العنصر الواحد: ${fmt(unit)} م³<br>
+ عدد العناصر: ${n}<br>
+ الحجم الأساسي: ${fmt(total)} م³<br>
+ نسبة الهدر: ${waste}%<br>
+ <strong>الكمية المطلوبة: ${fmt(final)} م³</strong>
+ `);
+
+ saveCalculation("خرسانة",type,Number(final.toFixed(3)),"م³");
+}
+
+function calculateSteel(){
+ const d=num("sdiam"),l=num("slen"),n=num("snum"),w=num("swaste");
+
+ if(!valid([d,l,n,w])||!d||!l||!n||w>100){
+  alert("أدخل قياسات صحيحة.");
+  return;
+ }
+
+ const unitWeight=d*d/162;
+ const totalLength=l*n;
+ const base=unitWeight*totalLength;
+ const final=base*(1+w/100);
+
+ showResult("steelResult",`
+ <strong>نتيجة حساب الحديد</strong><hr>
+ قطر السيخ: ${d} ملم<br>
+ وزن المتر الواحد: ${fmt(unitWeight)} كغم<br>
+ طول السيخ: ${l} متر<br>
+ عدد الأسياخ: ${n}<br>
+ مجموع الأطوال: ${fmt(totalLength)} متر<br>
+ الوزن الأساسي: ${fmt(base)} كغم<br>
+ الهدر: ${w}%<br>
+ <strong>الوزن النهائي: ${fmt(final)} كغم</strong>
+ `);
+
+ saveCalculation("حديد",d+" ملم",Number(final.toFixed(3)),"كغم");
+}
+
+function calculateSpacing(){
+ const l=num("spacingLength");
+ const spacing=num("spacingValue");
+
+ if(!l||!spacing||!valid([l,spacing])){
+  alert("أدخل الطول والمسافة.");
+  return;
+ }
+
+ const count=Math.ceil(l/(spacing/100))+1;
+
+ showResult("spacingResult",`
+ <strong>نتيجة توزيع الأسياخ</strong><hr>
+ طول العنصر: ${l} متر<br>
+ المسافة: ${spacing} سم<br>
+ <strong>العدد التقريبي: ${count} سيخ</strong>
+ <p class="note">الحساب يفترض التوزيع على كامل الطول دون خصم الغطاء الخرساني. يجب مراجعة تفاصيل المخطط الإنشائي.</p>
+ `);
+}
+
+function calculateExcavation(){
+ const l=num("el"),w=num("ew"),h=num("eh");
+ const n=num("en"),swell=num("eswell");
+
+ if(!valid([l,w,h,n,swell])||!l||!w||!h||!n||swell>200){
+  alert("أدخل قياسات صحيحة.");
+  return;
+ }
+
+ const base=l*w*h*n;
+ const expanded=base*(1+swell/100);
+
+ showResult("excavationResult",`
+ <strong>نتيجة الحفريات</strong><hr>
+ حجم الحفر الأصلي: ${fmt(base)} م³<br>
+ نسبة الانتفاش: ${swell}%<br>
+ حجم التربة بعد الانتفاش: ${fmt(expanded)} م³<br>
+ <strong>الحجم النهائي: ${fmt(base)} م³</strong>
+ `);
+
+ saveCalculation("حفريات","حفر التربة",Number(base.toFixed(3)),"م³");
+}
+
+function calculateFinishing(){
+ const type=$("ftype").value;
+ const l=num("fl"),w=num("fw"),h=num("fh");
+ const n=num("fn"),open=num("fopen"),waste=num("fwaste");
+
+ if(!valid([l,w,h,n,open,waste])||!l||!w||!n||waste>100){
+  alert("أدخل قياسات صحيحة.");
+  return;
+ }
+
+ let area;
+
+ if(type==="tile"||type==="ceiling"){
+  area=l*w*n;
+ }else{
+  if(!h){alert("أدخل ارتفاع الجدار.");return;}
+  area=(l*h*n)-open;
+ }
+
+ if(area<0){
+  alert("الفتحات أكبر من المساحة.");
+  return;
+ }
+
+ const final=area*(1+waste/100);
+
+ showResult("finishingResult",`
+ <strong>نتيجة حساب التشطيبات</strong><hr>
+ المساحة الأساسية: ${fmt(area)} م²<br>
+ الهدر: ${waste}%<br>
+ <strong>المساحة المطلوبة: ${fmt(final)} م²</strong>
+ `);
+
+ saveCalculation("تشطيبات",type,Number(final.toFixed(3)),"م²");
+}
+
+function createProject(){
+ const name=$("projectName").value.trim();
+ if(!name){alert("اكتب اسم المشروع.");return;}
+
+ const p={
+  id:Date.now(),
+  name,
+  location:$("projectLocation").value,
+  engineer:$("engineerName").value,
+  notes:$("projectNotes").value,
+  date:new Date().toLocaleDateString("ar-IQ")
+ };
+
+ projects.push(p);
+ currentProject=p.name;
+ saveData();
+ renderProjects();
+ $("projectMessage").textContent="تم حفظ المشروع وتحديده كمشروع حالي.";
+ $("projectName").value="";
+ $("projectLocation").value="";
+ $("engineerName").value="";
+ $("projectNotes").value="";
+}
+
+function renderProjects(){
+ $("projectList").innerHTML=projects.length?projects.map(p=>`
+ <div class="panel">
+ <strong>${escapeHTML(p.name)}</strong><br>
+ الموقع: ${escapeHTML(p.location||"-")}<br>
+ المهندس: ${escapeHTML(p.engineer||"-")}<br>
+ التاريخ: ${p.date}<br>
+ الملاحظات: ${escapeHTML(p.notes||"-")}<br>
+ <div class="actions">
+ <button class="gold" onclick="selectProject(${p.id})">اختيار المشروع</button>
+ <button class="danger" onclick="deleteProject(${p.id})">حذف</button>
+ </div>
+ </div>
+ `).join(""):"لا توجد مشاريع محفوظة.";
+ renderHistory();
+}
+
+function selectProject(id){
+ const p=projects.find(x=>x.id===id);
+ if(!p)return;
+ currentProject=p.name;
+ alert("المشروع الحالي: "+p.name);
+}
+
+function deleteProject(id){
+ if(!confirm("هل تريد حذف المشروع؟"))return;
+ projects=projects.filter(p=>p.id!==id);
+ if(!projects.some(p=>p.name===currentProject))currentProject=null;
+ saveData();
+ renderProjects();
+}
+
+function renderHistory(){
+ $("historyList").innerHTML=calculations.length?`
+ <table>
+ <tr><th>العملية</th><th>الاسم</th><th>النتيجة</th><th>المشروع</th><th>التاريخ</th></tr>
+ ${calculations.map(c=>`
+ <tr>
+ <td>${escapeHTML(c.type)}</td>
+ <td>${escapeHTML(c.name)}</td>
+ <td>${fmt(c.result)} ${escapeHTML(c.unit)}</td>
+ <td>${escapeHTML(c.project||"عام")}</td>
+ <td>${escapeHTML(c.date)}</td>
+ </tr>
+ `).join("")}
+ </table>`:"لا توجد حسابات محفوظة.";
+}
+
+function clearHistory(){
+ if(!confirm("هل أنت متأكد من مسح جميع الحسابات؟"))return;
+ calculations=[];
+ saveData();
+ renderHistory();
+}
+
+function showReport(){
+ const total=calculations.length;
+ $("allReport").innerHTML=`
+ <div class="result">
+ <strong>QUANTITY MASTER - ENGINEERING REPORT</strong><hr>
+ تاريخ التقرير: ${new Date().toLocaleString("ar-IQ")}<br>
+ عدد العمليات: ${total}<br>
+ المشروع الحالي: ${escapeHTML(currentProject||"غير محدد")}<br>
+ <hr>
+ ${calculations.length?calculations.map(c=>`
+ <p>
+ <strong>${escapeHTML(c.type)}</strong> -
+ ${escapeHTML(c.name)}:
+ ${fmt(c.result)} ${escapeHTML(c.unit)}
+ <br><small>${escapeHTML(c.date)}</small>
+ </p>
+ `).join(""):"لا توجد عمليات محفوظة."}
+ </div>
+ `;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+updateStats();
+</script>
+</body>
+</html>
